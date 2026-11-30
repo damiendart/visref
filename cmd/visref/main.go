@@ -134,11 +134,8 @@ func run(logger *slog.Logger) error {
 		context.Background(),
 		slog.LevelInfo,
 		"starting application",
-		slog.GroupAttrs(
-			"application",
-			slog.String("version", version.Summary()),
-			slog.String("data_dir", dataDir),
-		),
+		slog.String("version", version.Summary()),
+		slog.String("data_dir", dataDir),
 	)
 
 	app := &application{
